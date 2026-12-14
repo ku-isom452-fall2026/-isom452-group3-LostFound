@@ -1,118 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Lost &amp; Found KU | Found Items</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Found Items | Campus Lost &amp; Found KU</title>
+  <link rel="icon" href="images/ku.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/script.js"></script>
 </head>
 <body>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-ku" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">KU | Campus Lost &amp; Found</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="lost.html">Lost Items</a></li>
-          <li class="nav-item"><a class="nav-link active" href="found.html" aria-current="page">Found Items</a></li>
-          <li class="nav-item"><a class="nav-link" href="report.html">Report an Item</a></li>
-        </ul>
+  <a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-ku" aria-label="Main navigation">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">KU Lost &amp; Found</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="lost.html">Lost Items</a></li>
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="found.html">Found Items</a></li>
+            <li class="nav-item"><a class="nav-link report-link" href="report.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15.8 5.2 3 3M4 20l4.6-1.1L21 6.5a2.5 2.5 0 0 0-3.5-3.5L5.1 15.4 4 20Z"/></svg>Report an Item</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Main Content -->
-  <main class="container my-4 my-md-5">
-    <div class="mb-4">
-      <h1 class="h2 fw-bold ku-heading">Found Items</h1>
-      <p class="text-secondary mb-0">Browse sample reports.</p>
+  <main id="main" class="container page-found" tabindex="-1">
+    <noscript><p class="alert alert-warning">Please enable JavaScript to search, view and submit reports.</p></noscript>
+    <div id="storageNotice" class="alert alert-warning" role="status" hidden></div>
+    <div class="page-heading">
+      <h1>Found Items</h1>
+      <p>Check whether someone has found your missing item on campus.</p>
     </div>
 
-    <!-- Search and Filter Controls -->
-    <div class="row g-3 mb-4 align-items-center">
-      <div class="col-md-5 col-lg-6">
-        <label for="searchInput" class="form-label visually-hidden">Search by item name or location</label>
-        <input type="text" id="searchInput" class="form-control" placeholder="Search by item name or location..." disabled>
+    <div class="filters ku-card" role="search" aria-label="Filter found items">
+      <div>
+        <label class="form-label" for="searchInput">Search reports</label>
+        <div class="search-field">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input class="form-control" type="search" id="searchInput" placeholder="Item name or location" maxlength="100">
+        </div>
       </div>
-      <div class="col-md-4">
-        <label for="categoryFilter" class="form-label visually-hidden">Filter by category</label>
-        <select id="categoryFilter" class="form-select" disabled>
-          <option value="all" selected>All categories</option>
-          <option value="Wallet">Wallet</option>
-          <option value="ID Card">ID Card</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Keychain">Keychain</option>
-          <option value="Books">Books</option>
-          <option value="Other">Other</option>
+      <div>
+        <label class="form-label" for="categoryFilter">Category</label>
+        <select class="form-select" id="categoryFilter">
+          <option value="all">All categories</option>
         </select>
       </div>
-      <div class="col-md-3 col-lg-2 d-grid">
-        <button type="button" id="clearFiltersBtn" class="btn btn-ku-outline" disabled>Clear Filters</button>
-      </div>
+      <button type="button" id="clearFiltersBtn" class="btn btn-ku-outline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M4 10a8.5 8.5 0 1 1 1.5 8"/></svg> Clear Filters</button>
     </div>
-
-
-    <!-- Cards Grid (3 cols desktop, 2 cols tablet, 1 col mobile) -->
-    <div id="itemsContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      <article class="col">
-        <div class="ku-card p-3 h-100 d-flex flex-column">
-          <img src="images/keychain.jpg" alt="Silver metal snap-hook keychain" class="item-photo mb-3">
-          <h2 class="h5 fw-bold mb-2 ku-heading">Silver Keychain</h2>
-          <p class="mb-1 text-secondary small"><strong>Category:</strong> Keychain</p>
-          <p class="mb-1 text-secondary small"><strong>Location:</strong> College of Arts Parking area</p>
-          <p class="mb-3 text-secondary small"><strong>Date:</strong> <time datetime="2026-10-16">Oct 16, 2026</time></p>
-          <div class="mt-auto">
-            <a href="item-details.html#keychain" class="btn btn-ku-outline" aria-label="View details for Silver Keychain">View Details</a>
-          </div>
-        </div>
-      </article>
-      <article class="col">
-        <div class="ku-card p-3 h-100 d-flex flex-column">
-          <img src="images/blue-notebook.jpg" alt="Blue hardcover notebook with an elastic band" class="item-photo mb-3">
-          <h2 class="h5 fw-bold mb-2 ku-heading">Blue Notebook</h2>
-          <p class="mb-1 text-secondary small"><strong>Category:</strong> Books</p>
-          <p class="mb-1 text-secondary small"><strong>Location:</strong> Study hall</p>
-          <p class="mb-3 text-secondary small"><strong>Date:</strong> <time datetime="2026-10-19">Oct 19, 2026</time></p>
-          <div class="mt-auto">
-            <a href="item-details.html#blue-notebook" class="btn btn-ku-outline" aria-label="View details for Blue Notebook">View Details</a>
-          </div>
-        </div>
-      </article>
-      <article class="col">
-        <div class="ku-card p-3 h-100 d-flex flex-column">
-          <img src="images/earbud-case.jpg" alt="White earbud charging case with one earbud inside" class="item-photo mb-3">
-          <h2 class="h5 fw-bold mb-2 ku-heading">Earbud Case</h2>
-          <p class="mb-1 text-secondary small"><strong>Category:</strong> Electronics</p>
-          <p class="mb-1 text-secondary small"><strong>Location:</strong> College of Science Building C</p>
-          <p class="mb-3 text-secondary small"><strong>Date:</strong> <time datetime="2026-10-23">Oct 23, 2026</time></p>
-          <div class="mt-auto">
-            <a href="item-details.html#earbud-case" class="btn btn-ku-outline" aria-label="View details for Earbud Case">View Details</a>
-          </div>
-        </div>
-      </article>
+    <p id="resultsCount" role="status" aria-atomic="true"></p>
+    <div id="noResults" class="ku-card empty" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <h2>No matching found items</h2>
+      <p>Try a different keyword, change the category or choose Clear Filters.</p>
+      <a href="report.html" class="btn btn-ku">Report an Item</a>
     </div>
+    <div id="itemsContainer" data-type="found" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+
+    <template id="cardTemplate">
+      <article class="col">
+        <div class="ku-card item-card">
+          <div class="photo-frame">
+            <img class="item-photo" alt="" loading="lazy">
+            <span class="local-label" hidden>Your report</span>
+          </div>
+          <div class="item-body">
+            <span class="category"></span>
+            <h2 dir="auto"></h2>
+            <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span dir="auto"></span></div>
+            <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m-7 3h2"/></svg><time></time></div>
+            <p class="summary" dir="auto"></p>
+            <a class="details-link" href="item-details.html">View Details <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </template>
   </main>
 
-
-  <!-- Footer -->
-  <footer class="py-3 mt-auto">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-center text-sm-start">
-      <span>Campus Lost &amp; Found KU — Kuwait University</span>
-      <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a href="index.html" class="text-decoration-none text-secondary">Home</a>
-        <a href="lost.html" class="text-decoration-none text-secondary">Lost</a>
-        <a href="found.html" class="text-decoration-none text-secondary">Found</a>
-        <a href="report.html" class="text-decoration-none text-secondary">Report</a>
-      </div>
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span><strong>Campus Lost &amp; Found KU</strong> <span class="university">Kuwait University</span></span>
+      <nav class="d-flex flex-wrap gap-3" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="lost.html">Lost</a>
+        <a href="found.html">Found</a>
+        <a href="report.html">Report</a>
+      </nav>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-</html>  
+</html>
